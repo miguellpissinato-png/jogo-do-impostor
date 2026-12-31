@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jogo do impostor</title>
+<meta name="description" content="Jogo do impostor em português para jogar em grupo com um celular só. Grátis e funciona sem internet.">
+<meta property="og:type" content="website"><meta property="og:title" content="Jogo do impostor 🐺🐑"><meta property="og:description" content="Um de vocês não sabe a palavra. Junte a turma e jogue com um celular só."><meta property="og:url" content="https://miguellpissinato-png.github.io/jogo-do-impostor/"><meta property="og:image" content="https://miguellpissinato-png.github.io/jogo-do-impostor/icones/capa.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff7d5c"><!--app--><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Impostor"><!--/app-->
+<style>
+@font-face{font-family:"Bagel Fat One";src:url(fontes/bagel.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;font-weight:300 900;src:url(fontes/figtree.woff2) format("woff2");font-display:swap}
+:root{--sky:#ff7d5c;--sky2:#ffa66b;--sun:#ffd84a;--ink:#2a1233;--ink2:#45224f;--wool:#fff6ea;--shade:#f3d9cf;--hill:#c93f5b;--hill2:#8f2a56;--fat:"Bagel Fat One","Arial Rounded MT Bold",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--sky);color:var(--ink);color-scheme:light;font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:var(--fat);font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:26px}p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;min-height:44px;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.big{display:block;width:100%;min-height:60px;padding:12px 20px;border-radius:30px;background:var(--ink);color:var(--wool);font:400 21px/1.1 var(--fat);box-shadow:0 5px 0 #12051a;transition:transform .1s,box-shadow .1s}
+.big:active{transform:translateY(4px);box-shadow:0 1px 0 #12051a}
+.big:disabled{background:#b9543f;color:#ffe3d6;box-shadow:none;cursor:default;transform:none}
+.big:focus-visible{outline-color:var(--sun)}
+.soft{padding:10px 18px;border-radius:24px;background:#ffffff66;font-weight:800;flex:none;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="la" viewBox="0 0 200 180"><g fill="#f0cfc6"><circle cx="52" cy="98" r="34"/><circle cx="148" cy="98" r="34"/><circle cx="74" cy="126" r="30"/><circle cx="126" cy="126" r="30"/><circle cx="100" cy="132" r="28"/></g><g fill="#fff6ea"><circle cx="50" cy="88" r="33"/><circle cx="72" cy="56" r="33"/><circle cx="108" cy="46" r="34"/><circle cx="142" cy="64" r="33"/><circle cx="150" cy="92" r="32"/><circle cx="100" cy="92" r="46"/><circle cx="74" cy="112" r="26"/><circle cx="124" cy="112" r="26"/></g></symbol>
+<symbol id="ovelha" viewBox="0 0 200 180"><g fill="#2a1233"><rect x="66" y="135" width="15" height="42" rx="7"/><rect x="119" y="135" width="15" height="42" rx="7"/></g><use href="#la"/><g fill="#45224f"><ellipse cx="62" cy="86" rx="20" ry="10" transform="rotate(-18 62 86)"/><ellipse cx="138" cy="86" rx="20" ry="10" transform="rotate(18 138 86)"/></g><path d="M72 84c0-22 56-22 56 0 0 26-8 50-28 50S72 110 72 84z" fill="#45224f"/><path d="M100 68c18 0 28 6 28 16 0 26-8 50-28 50 14-12 16-44 0-66z" fill="#2a1233" opacity=".45"/><g fill="#fff6ea"><circle cx="84" cy="66" r="13"/><circle cx="101" cy="60" r="15"/><circle cx="117" cy="67" r="12"/></g><g fill="#fff"><circle cx="88" cy="94" r="8"/><circle cx="112" cy="94" r="8"/></g><g fill="#12051a"><circle cx="90" cy="95" r="4"/><circle cx="110" cy="95" r="4"/></g><path d="M94 117q6 6 12 0" fill="none" stroke="#ffb7a3" stroke-width="3.5" stroke-linecap="round"/></symbol>
+<symbol id="lobo" viewBox="0 0 200 180"><path d="M150 122c26 4 40-10 44-34 8 30-4 60-40 58z" fill="#6d5a86"/><path d="M194 88c4 14 2 26-6 36-4-8-3-20 6-36z" fill="#fff6ea"/><g fill="#54436d"><rect x="64" y="135" width="18" height="42" rx="8"/><rect x="118" y="135" width="18" height="42" rx="8"/></g><use href="#la"/><path d="M66 78 62 26l34 30zM134 78l4-52-34 30z" fill="#54436d"/><path d="M71 62 69 40l15 15zM129 62l2-22-15 15z" fill="#ff7d5c"/><path d="M64 82c0-28 72-28 72 0 0 14 8 18 8 24-14 2-20 30-44 30s-30-28-44-30c0-6 8-10 8-24z" fill="#6d5a86"/><path d="M100 60c26 0 36 8 36 22 0 14 8 18 8 24-14 2-20 30-44 30z" fill="#54436d" opacity=".55"/><path d="M74 108c10-10 42-10 52 0-4 18-12 26-26 26s-22-8-26-26z" fill="#e9dcf0"/><ellipse cx="100" cy="103" rx="10" ry="7" fill="#12051a"/><path d="M80 114q20 14 40 0" fill="none" stroke="#12051a" stroke-width="3.5" stroke-linecap="round"/><path d="m86 117 4 9 5-7zM114 117l-4 9-5-7z" fill="#fff"/><g fill="#ffd84a"><path d="M74 84q12-3 19 8-13 5-19-8zM126 84q-12-3-19 8 13 5 19-8z"/></g><circle cx="85" cy="88" r="3" fill="#12051a"/><circle cx="115" cy="88" r="3" fill="#12051a"/><g fill="#fff6ea"><circle cx="82" cy="62" r="12"/><circle cx="100" cy="56" r="15"/><circle cx="118" cy="62" r="12"/></g></symbol>
+</svg>
+
+<main id="setup">
+<style>
+.hero{position:relative;height:min(46vh,430px);min-height:290px;overflow:hidden;background:linear-gradient(var(--sky),var(--sky2))}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero header{position:relative;padding:22px 20px 0;text-align:center}
+.hero h1{font-size:clamp(48px,15vw,84px)}
+.hero p{font-weight:600;font-size:17px;margin-top:4px}
+#setup{padding-bottom:110px;background:var(--wool);min-height:100%}
+.wrap{max-width:640px;margin:0 auto;padding:26px 16px 0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#players{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+#players li{display:flex;align-items:center;background:#ffe3d3;border-radius:28px;padding:4px}
+#players .face{width:48px;height:48px;border-radius:50%;background:#fff;font-size:27px;line-height:1;padding:0;flex:none}
+#players input{flex:1;border:0;background:none;padding:10px 12px;font-weight:800;font-size:17px;height:48px;border-radius:12px}
+#players input::placeholder{color:#7a4a5c;opacity:1}
+.x{width:44px;height:44px;border-radius:50%;background:none;font-size:20px;flex:none}
+.add{width:100%;margin-top:8px;border:2px dashed #b9543f;background:none;border-radius:28px;min-height:52px;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips button{padding:8px 15px;border-radius:24px;background:#ffe3d3;font-weight:600}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--wool)}
+.opts{margin-top:12px}
+.opts>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:2px solid #ffe3d3}
+.opts b{display:block}.opts small{font-size:14px;color:#6a4257}
+.step{display:flex;align-items:center;gap:4px;flex:none}
+.step button{width:44px;border-radius:50%;background:#ffe3d3;font:400 22px/1 var(--fat)}
+.step button:disabled{opacity:.35}
+.step output{min-width:64px;text-align:center;font-weight:800}
+.sw{flex:none;width:64px;height:44px;background:none;padding:5px 0}
+.sw i{display:block;height:34px;border-radius:17px;background:#d9b3a6;padding:4px;transition:.15s}
+.sw i::after{content:"";display:block;width:26px;height:26px;border-radius:50%;background:#fff;transition:.15s}
+.sw[aria-checked=true] i{background:var(--ink)}.sw[aria-checked=true] i::after{transform:translateX(30px);background:var(--sun)}
+textarea{width:100%;min-height:120px;margin-top:10px;border:2px solid #e7b9a7;border-radius:18px;padding:12px 14px;background:#fff;resize:vertical}
+details{margin-top:14px}summary{font-weight:800;min-height:44px;display:flex;align-items:center;cursor:pointer}summary::before{content:"✏️";margin-right:8px}
+.go{position:fixed;inset:auto 0 0;padding:14px 16px 20px;background:linear-gradient(#fff6ea00,var(--wool) 30%);z-index:2}
+.go .big{max-width:608px;margin:0 auto}
+</style>
+<div class="hero">
+<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle cx="318" cy="150" r="62" fill="#ffd84a"/>
+<path d="M-200 214C-60 150 60 168 170 196s240 20 430-34v140H-200z" fill="#ec5a5c"/>
+<path d="M-200 236c140-46 280-34 400-10s240 10 400-30v110H-200z" fill="#c93f5b"/>
+<use href="#ovelha" x="-14" y="150" width="96" height="86"/><use href="#ovelha" x="318" y="146" width="96" height="86"/><use href="#ovelha" x="78" y="142" width="104" height="94"/>
+<path d="M-200 270c160-34 300-34 440-14s200 0 360-24v80H-200z" fill="#8f2a56"/>
+<use href="#lobo" x="166" y="142" width="146" height="132"/><use href="#ovelha" x="34" y="178" width="124" height="112"/><use href="#ovelha" x="292" y="188" width="118" height="106"/>
+</svg>
+<header><h1>Impostor</h1><p>Um de vocês não sabe a palavra.</p></header>
+</div>
+<div class="wrap">
+<div class="row"><h2>Quem vai jogar 🎉</h2><button class="soft" id="rulesBtn" style="background:#ffe3d3">Como jogar</button></div>
+<ul id="players"></ul>
+<button class="add" id="add">+ Adicionar jogador</button>
+</div>
+<div class="wrap">
+<div class="row"><h2>Temas das palavras</h2><button class="soft" id="allCats" style="background:#ffe3d3">Todos</button></div>
+<div class="chips" id="cats"></div>
+<details id="mineBox"><summary>Palavras da turma</summary>
+<p>Uma por linha, com a dica depois do sinal de igual. Quem escrever vai conhecer as palavras.</p>
+<textarea id="mine" aria-label="Palavras da turma" placeholder="Churrasco do Léo = fumaça&#10;Fusca azul = garagem"></textarea>
+</details>
+</div>
+<div class="wrap">
+<h2>Regras da rodada</h2>
+<div class="opts">
+<div><span><b>🐺 Impostores</b><small id="impNote"></small></span><span class="step"><button id="impM" aria-label="Menos impostores">−</button><output id="impN"></output><button id="impP" aria-label="Mais impostores">+</button></span></div>
+<div><span><b id="hl">💡 Dica para o impostor</b><small>Desligue para deixar mais difícil</small></span><button class="sw" id="hint" role="switch" aria-labelledby="hl"><i></i></button></div>
+<div><span><b>⏱️ Tempo de conversa</b><small>Um aviso toca no fim</small></span><span class="step"><button id="tM" aria-label="Menos tempo">−</button><output id="tN"></output><button id="tP" aria-label="Mais tempo">+</button></span></div>
+</div>
+</div>
+<!--app--><div class="wrap" id="baixar">
+<h2>Leve o jogo com você 📲</h2>
+<p style="margin-top:8px" id="comoInstalar">No Android, abra o menu do navegador e toque em <b>Instalar app</b>. No iPhone, abra no Safari, toque em <b>Compartilhar</b> e em <b>Adicionar à Tela de Início</b>. Depois disso ele abre sem internet.</p>
+<button class="add" id="instalar" hidden>Instalar no aparelho</button>
+<a class="add" style="display:grid;place-items:center;color:inherit;text-decoration:none" href="jogo-do-impostor.html" download>Baixar o arquivo do jogo</a>
+</div><!--/app-->
+<div class="go"><button class="big" id="start">Distribuir as palavras</button></div>
+</main>
+
+<main id="deal" class="play" hidden>
+<style>
+.play{min-height:100%;display:flex;flex-direction:column;gap:14px;max-width:480px;margin:0 auto;padding:12px 16px 24px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800}
+.dots{display:flex;gap:5px;flex:1;max-width:220px}.dots i{flex:1;height:8px;border-radius:4px;background:#ffffff70}.dots i.on{background:var(--ink)}
+#card{position:relative;flex:1;min-height:400px;max-height:680px;border-radius:34px;overflow:hidden;background:var(--ink);color:var(--wool);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#card.in{animation:in .35s cubic-bezier(.2,1.2,.4,1)}@keyframes in{from{transform:translateX(60%) rotate(8deg);opacity:0}}
+#secret{position:absolute;inset:auto 0 0;height:60%;padding:26px 20px 34px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;visibility:hidden}
+#card.open #secret{visibility:visible}
+#secret b{font-size:19px;color:var(--sun)}
+#secret strong{font:400 34px/1.1 var(--fat);overflow-wrap:anywhere}
+#secret span{font-size:16px;max-width:30ch}
+#cover{position:absolute;inset:0;width:100%;padding:0 20px 24px;background:none;touch-action:none;cursor:grab;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;transition:transform .28s cubic-bezier(.3,1.3,.5,1);will-change:transform}
+#cover.drag{transition:none;cursor:grabbing}
+#cover::before{content:"";position:absolute;inset:-100px 0 19px;background:var(--w)}
+#cover::after{content:"";position:absolute;inset:auto 0 0;height:20px;background:radial-gradient(circle 21px at 50% 0,var(--w) 96%,#0000) 50% 0/40px 20px repeat-x}
+#cover:focus-visible{outline:0}#card:has(#cover:focus-visible){outline:4px solid var(--sun)}
+#cover>*{position:relative}
+#cover .who{font:400 38px/1.05 var(--fat);display:block;overflow-wrap:anywhere}
+#cover .em{width:150px;height:150px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:88px;line-height:1}
+#cover .pull{font-weight:800;font-size:18px}
+#cover .pull i{display:block;font-style:normal;font-size:34px;line-height:1.1;animation:up 1.3s ease-in-out infinite}@keyframes up{50%{transform:translateY(-12px)}}
+</style>
+<div class="top"><span class="dots" id="dots"></span><button class="soft quit">Encerrar</button></div>
+<div id="card">
+<div id="secret" aria-live="polite"><b id="sTop"></b><strong id="sMain"></strong><span id="sSub"></span></div>
+<button id="cover"><span><span id="passT" style="font-weight:600;font-size:18px">Passe o celular para</span><span class="who" id="who"></span></span><span class="em" id="em"></span><span class="pull"><i>👆</i>Arraste para cima e segure</span></button>
+</div>
+<button class="big" id="next" disabled>Próximo</button>
+</main>
+
+<main id="talk" class="play" hidden>
+<style>
+.pic{display:block;width:min(56%,210px);margin:0 auto;height:auto}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;text-align:center}
+.mid h2{font-size:clamp(32px,9vw,42px)}.mid p{font-size:17px}
+#clock{font:400 clamp(72px,24vw,112px)/1 var(--fat);font-variant-numeric:tabular-nums}
+#clock.end{color:#fff;animation:sh .4s 4}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.btns{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.tips{background:var(--wool);border-radius:26px;padding:16px 18px;text-align:left}
+.tips p+p{margin-top:8px}
+.link{background:none;font-weight:800;text-decoration:underline;text-underline-offset:4px;width:100%}
+</style>
+<div class="top"><span id="roundN"></span><button class="soft quit">Encerrar</button></div>
+<div class="mid">
+<div><span id="fEm" style="font-size:64px;line-height:1.1"></span><h2 id="first"></h2><p>Depois segue a roda para a esquerda.</p></div>
+<div id="clockBox"><div id="clock" role="timer"></div><div class="btns"><button class="soft" id="tog"></button><button class="soft" id="plus">+1 min</button></div></div>
+<div class="tips"><p>🗣️ Cada um fala <b>uma palavra</b> ligada à secreta.</p><p>🎯 Óbvia demais entrega para o impostor. Vaga demais vira suspeita.</p></div>
+</div>
+<button class="big" id="toVote">Hora de votar</button>
+<button class="link" id="forgot">Alguém esqueceu a palavra?</button>
+</main>
+
+<main id="vote" class="play" hidden>
+<style>
+#sus{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;align-content:start}
+#sus button{background:#ffffff66;border-radius:26px;padding:14px 6px;font-weight:800;font-size:16px;overflow-wrap:anywhere;line-height:1.2}
+#sus span{display:block;font-size:46px;line-height:1.2}
+#sus button[aria-pressed=true]{background:var(--sun);box-shadow:inset 0 0 0 4px var(--ink)}
+#sus button:disabled{background:#ffffff2e;cursor:default}#sus button:disabled span{opacity:.45}#sus small{display:block;font-size:13px;font-weight:600}
+#count{min-height:64px;background:var(--wool);width:100%;border-radius:32px;font:400 21px/1.1 var(--fat)}
+</style>
+<div class="top"><button class="soft" id="back">Voltar à conversa</button><button class="soft quit">Encerrar</button></div>
+<h2 style="font-size:36px" id="voteT"></h2>
+<p id="voteP"></p>
+<button id="count">👉 Contar 3, 2, 1</button>
+<div id="sus" style="flex:1"></div>
+<button class="big" id="reveal" disabled>Revelar</button>
+</main>
+
+<main id="end" class="play" hidden>
+<style>
+#pics{display:flex;justify-content:center}#pics svg{width:min(62%,230px);height:auto;aspect-ratio:200/180}
+#pics.two svg{width:46%}
+#end.wait #pics svg{animation:sh .3s infinite}
+#pics svg.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{from{transform:scale(.5)}}
+#word{background:var(--ink);color:var(--wool);border-radius:28px;padding:18px}
+#word strong{display:block;font:400 36px/1.1 var(--fat);color:var(--sun);overflow-wrap:anywhere}
+#board{list-style:none;margin:0;padding:14px 16px;background:var(--wool);border-radius:28px;text-align:left}
+#board li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:2px 8px;align-items:center;padding:6px 0;font-weight:800}
+#board span:first-child{font-size:25px;grid-row:span 2}
+#board i{grid-column:2/4;height:8px;border-radius:4px;background:#ffe3d3;overflow:hidden}#board i::after{content:"";display:block;height:100%;width:var(--p);background:var(--hill);border-radius:4px}
+</style>
+<div class="top"><span id="roundE"></span><button class="soft quit" id="quitE">Mudar jogadores</button></div>
+<div class="mid">
+<div id="pics"></div>
+<h2 id="endT"></h2><p id="endP"></p>
+<div id="last" class="btns" hidden><button class="big" id="hit">😱 Acertou a palavra</button><button class="big" id="miss">🙅 Errou</button></div>
+<div id="word" hidden><span>A palavra era</span><strong id="wW"></strong><span id="wH"></span></div>
+<ul id="board" hidden></ul>
+</div>
+<button class="big" id="again" hidden>Próxima rodada</button>
+</main>
+
+<style>
+dialog{border:0;border-radius:30px;padding:24px 20px;background:var(--wool);color:var(--ink);width:min(440px,calc(100% - 32px));max-height:86%;overflow:auto}
+dialog::backdrop{background:#2a1233b8}
+dialog h2{margin-bottom:12px}dialog p+p{margin-top:10px}dialog .big{margin-top:18px}
+dialog .chips button{font-weight:800}
+</style>
+<dialog id="rules"><h2>Como jogar</h2>
+<p>📱 Passem o celular. Cada um arrasta a capa para cima, lê segurando, solta e aperta Próximo.</p>
+<p>🐑 Todos recebem a mesma palavra. 🐺 O impostor recebe só uma dica. De longe, as duas cartas são iguais.</p>
+<p>🗣️ Na roda, cada um diz uma palavra ligada à secreta. Façam uma ou duas voltas e discutam.</p>
+<p>👉 Votem apontando todos juntos. No primeiro erro, a conversa continua sem revelar nada. No segundo, o impostor vence.</p>
+<p>😱 Se pegarem o impostor, ele ainda pode adivinhar a palavra e roubar a vitória.</p>
+<p>🏆 Grupo vence: 1 ponto para cada um. Impostor adivinha: 1 ponto. Impostor escapa: 2 pontos.</p>
+<button class="big" data-close>Entendi</button></dialog>
+<dialog id="who2"><h2>Quem esqueceu?</h2><p>Entregue o celular só para essa pessoa.</p><div class="chips" id="fList"></div><button class="big" data-close>Cancelar</button></dialog>
+<dialog id="leave"><h2>Encerrar esta rodada?</h2><p>A palavra é descartada. O placar continua.</p><button class="big" id="leaveY">Encerrar rodada</button><button class="link" data-close style="margin-top:8px">Continuar jogando</button></dialog>
+
+<script>
+{
+const W={
+"🍕 Comida":"Pizza:fatia|Brigadeiro:aniversário|Feijoada:sábado|Coxinha:festa|Sushi:palitinho|Açaí:roxo|Pão de queijo:Minas|Churrasco:domingo|Lasanha:camadas|Pipoca:barulho|Sorvete:calor|Hambúrguer:camadas|Tapioca:café da manhã|Pastel:feira|Cuscuz:milho|Chocolate:presente|Macarrão:molho|Abacaxi:coroa|Melancia:peso|Ovo frito:frigideira|Batata frita:acompanhamento|Panetone:dezembro|Farofa:mistura|Miojo:pressa|Paçoca:junho|Queijo:buraco",
+"🐾 Animais":"Girafa:altura|Pinguim:gelo|Capivara:rio|Morcego:noite|Tubarão:medo|Polvo:braços|Canguru:bolso|Preguiça:devagar|Papagaio:conversa|Formiga:fila|Camaleão:disfarce|Elefante:memória|Galinha:manhã|Cobra:silêncio|Borboleta:transformação|Cavalo:corrida|Tartaruga:casa|Zebra:listras|Golfinho:inteligente|Sapo:brejo|Pavão:exibido|Coruja:sabedoria|Barata:chinelo|Tamanduá:língua|Jacaré:margem",
+"🏖️ Lugares":"Praia:areia|Aeroporto:despedida|Cinema:escuro|Hospital:espera|Academia:espelho|Shopping:vitrine|Escola:sinal|Igreja:silêncio|Estádio:grito|Supermercado:fila|Cemitério:flores|Zoológico:grade|Biblioteca:silêncio|Padaria:manhã|Motel:discrição|Circo:lona|Fazenda:porteira|Elevador:botão|Parque de diversões:frio na barriga|Museu:não toque|Salão de beleza:fofoca|Farmácia:receita|Rodoviária:mala|Cartório:assinatura|Boate:fumaça|Banheiro:tranca",
+"🔧 Objetos":"Guarda-chuva:esquecer|Espelho:verdade|Travesseiro:sonho|Tesoura:corte|Relógio:pressa|Controle remoto:sofá|Chave:bolso|Vela:falta de luz|Escova de dentes:todo dia|Mochila:costas|Óculos:perto|Ventilador:verão|Geladeira:madrugada|Panela de pressão:barulho|Martelo:dedo|Fone de ouvido:isolamento|Carregador:emprestar|Chinelo:mãe|Vassoura:canto|Microfone:vergonha|Escada:azar|Mala:peso|Isqueiro:some|Colchão:costas|Lanterna:acampamento",
+"💼 Profissões":"Dentista:barulho|Bombeiro:sirene|Professor:paciência|Motorista de aplicativo:conversa|Garçom:bandeja|Policial:abordagem|Astronauta:distância|Barbeiro:cadeira|Médico:letra|Juiz:martelo|Palhaço:maquiagem|Piloto:altura|Padeiro:madrugada|Advogado:argumento|Fotógrafo:pose|Veterinário:mordida|Eletricista:choque|Coveiro:terra|Detetive:pista|Cozinheiro:pressão|Influenciador:celular|Carteiro:cachorro|Encanador:vazamento|Mágico:manga|DJ:volume",
+"⚽ Esportes":"Futebol:domingo|Vôlei:altura|Natação:touca|Boxe:canto|Surfe:espera|Skate:tombo|Xadrez:silêncio|Basquete:altura|Tênis:grito|Judô:faixa|Ciclismo:pernas|Fórmula 1:barulho|Ginástica:nota|Boliche:sapato|Pingue-pongue:mesa|Handebol:arremesso|Capoeira:roda|Golfe:grama|Sinuca:bar|Escalada:corda|Paraquedismo:coragem|Maratona:joelho|Esgrima:máscara|Futevôlei:areia|Truco:grito",
+"🎬 Filmes e séries":"Titanic:gelo|Harry Potter:escola|Shrek:pântano|O Rei Leão:pedra|Jurassic Park:cerca|Homem-Aranha:janela|Batman:noite|Stranger Things:bicicleta|Round 6:infância|La Casa de Papel:máscara|Breaking Bad:professor|Toy Story:quarto|Frozen:porta|Matrix:escolha|Velozes e Furiosos:família|Tropa de Elite:farda|Cidade de Deus:galinha|O Auto da Compadecida:sertão|Procurando Nemo:pai|Star Wars:pai|Friends:sofá|Todo Mundo Odeia o Chris:dois empregos|Jogos Mortais:quebra-cabeça|Crepúsculo:floresta|Esqueceram de Mim:férias",
+"🎮 Games e internet":"Minecraft:bloco|GTA:roubo|Free Fire:queda|Mario:bigode|Pac-Man:fome|Tetris:encaixe|FIFA:controle|Roblox:criança|Call of Duty:mira|The Sims:casa|Pokémon:coleção|Sonic:pressa|WhatsApp:áudio|TikTok:dancinha|YouTube:inscrição|Instagram:filtro|Netflix:maratona|Figurinha:reação|Selfie:braço|Senha:esquecer|Wi-Fi:visita|Grupo da família:bom dia|Print:prova|Meme:risada|Fake news:tia",
+"🇧🇷 Coisa de brasileiro":"Carnaval:fevereiro|Festa junina:fogueira|Caipirinha:limão|Jeitinho:improviso|Novela:nove horas|Boleto:vencimento|Pix:rápido|Feriado prolongado:estrada|Amigo secreto:sorteio|Rodízio:exagero|Samba:pé|Havaianas:dedo|Vaquinha:juntar|Marmita:meio-dia|Laje:sol|Fila do banco:senha|Rede:balanço|Chimarrão:roda|Trio elétrico:multidão|Pagode:mesa|Cafezinho:visita|Vira-lata caramelo:rua|Pote de sorvete:feijão|Rolê:sexta|Réveillon:branco",
+"🎭 Situações":"Primeiro encontro:perfume|Casamento:choro|Mudança:caixas|Ressaca:água|Entrevista de emprego:postura|Trânsito:buzina|Mentira:perna curta|Ciúme:celular|Prova surpresa:suor|Queda de energia:vizinhos|Fofoca:baixinho|Insônia:teto|Ronco:parede|Aniversário surpresa:luz apagada|Acampamento:mosquito|Amizade colorida:indefinição|Término:música triste|Karaokê:coragem|Dieta:segunda-feira|Atraso:desculpa|Vergonha alheia:olhar para o lado|Viagem de carro:playlist|Formatura:foto|Dar vácuo:visualizado|Dormir fora:mochila"
+};
+const F=[..."🦊🐸🐼🐵🐯🦄🐙🐔🐨🦁🐷🐰🐻🐝🦖🐧🦉🐢🦥🐳"],C=["#fff6ea","#ffd84a","#ffc4d6","#c9ecff","#d3f2c4","#e6d6ff"];
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const rnd=n=>{const a=new Uint32Array(1),m=Math.floor(4294967296/n)*n;do crypto.getRandomValues(a);while(a[0]>=m);return a[0]%n};
+const cats=Object.keys(W),KEY="impostor-v1",calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let S={p:[0,1,2,3].map(i=>({n:"",e:F[i],s:0})),cats:[...cats],mine:"",imp:1,hint:true,t:3,used:[],round:0,miss:0,clear:[],phase:"setup"};
+let audio,seen=false,peek=-1,revealT;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const name=i=>S.p[i].n.trim()||"Jogador "+(i+1);
+const maxImp=()=>Math.max(1,Math.floor((S.p.length-1)/2));
+const buzz=v=>{try{navigator.vibrate?.(v)}catch{}};
+const list=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" e "+a.at(-1);
+
+function show(ph){S.phase=ph;for(const i of["setup","deal","talk","vote","end"])$(i).hidden=i!==ph;scrollTo(0,0);({setup,deal,talk,vote,end})[ph]();save()}
+
+/* preparação */
+function players(){
+  $("players").innerHTML=S.p.map((p,i)=>`<li><button class="face" data-f="${i}" aria-label="Trocar o bicho de ${esc(name(i))}">${p.e}</button><input id="n${i}" data-n="${i}" maxlength="16" autocomplete="off" enterkeyhint="next" aria-label="Nome do jogador ${i+1}" placeholder="Jogador ${i+1}" value="${esc(p.n)}">${S.p.length>3?`<button class="x" data-x="${i}" aria-label="Remover ${esc(name(i))}">✕</button>`:""}</li>`).join("");
+  $("add").hidden=S.p.length>=20;opts();
+}
+function opts(){
+  S.imp=Math.min(S.imp,maxImp());$("impN").textContent=S.imp;$("impM").disabled=S.imp<2;$("impP").disabled=S.imp>=maxImp();
+  $("impNote").textContent=S.imp<maxImp()||S.imp>1?`Até ${maxImp()} com ${S.p.length} jogadores`:"Com 5 jogadores dá para ter 2";
+  $("hint").setAttribute("aria-checked",S.hint);$("tN").textContent=S.t?S.t+" min":"Livre";$("tM").disabled=!S.t;$("tP").disabled=S.t>=10;
+  $("cats").innerHTML=cats.map((c,i)=>`<button data-c="${i}" aria-pressed="${S.cats.includes(c)}">${c}</button>`).join("");
+}
+function setup(){players();$("mine").value=S.mine;$("mineBox").open=!!S.mine.trim()}
+$("players").addEventListener("input",e=>{const i=e.target.dataset.n;if(i!=null){S.p[i].n=e.target.value;save()}});
+$("players").addEventListener("keydown",e=>{if(e.key==="Enter"){const n=$("n"+(+e.target.dataset.n+1));n?n.focus():e.target.blur()}});
+$("players").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.x!=null){S.p.splice(+b.dataset.x,1);players()}
+  else{const p=S.p[b.dataset.f],u=S.p.map(q=>q.e);let k=F.indexOf(p.e);for(let j=0;j<F.length;j++){k=(k+1)%F.length;if(!u.includes(F[k]))break}p.e=F[k];b.textContent=p.e}save()});
+$("add").onclick=()=>{S.p.push({n:"",e:F.find(f=>!S.p.some(p=>p.e===f))||F[0],s:0,c:Math.min(...S.p.map(p=>p.c||0))});players();save();$("n"+(S.p.length-1)).focus()};
+$("cats").onclick=e=>{const b=e.target.closest("button");if(!b)return;const c=cats[b.dataset.c];
+  if(S.cats.includes(c)){if(S.cats.length>1||mine().length)S.cats=S.cats.filter(x=>x!==c)}else S.cats.push(c);opts();save()};
+$("allCats").onclick=()=>{S.cats=[...cats];opts();save()};
+$("mine").oninput=e=>{S.mine=e.target.value;save()};
+const bump=(k,d)=>()=>{S[k]+=d;opts();save()};
+$("impM").onclick=bump("imp",-1);$("impP").onclick=bump("imp",1);$("tM").onclick=bump("t",-1);$("tP").onclick=bump("t",1);
+$("hint").onclick=()=>{S.hint=!S.hint;opts();save()};
+$("rulesBtn").onclick=()=>$("rules").showModal();
+const mine=()=>S.mine.split("\n").map(l=>{const[a,...b]=l.split("=");return[a.trim(),b.join("=").trim()||"coisa da turma"]}).filter(a=>a[0]);
+
+/* sorteio equilibrado: quem já foi impostor mais vezes, ou acabou de ser, tem menos chance, mas nunca zero */
+const draw=(ids,w)=>{const a=ids.map(i=>1+Math.round(w(i)*1e5));let x=rnd(a.reduce((t,v)=>t+v,0)),k=0;while(x>=a[k])x-=a[k++];return ids[k]};
+function pickImp(p,k){
+  const low=Math.min(...p.map(q=>q.c||0)),ids=p.map((_,i)=>i),out=[];
+  while(out.length<k){const i=draw(ids,j=>3**(low-(p[j].c||0))*(p[j].last?.2:1));out.push(i);ids.splice(ids.indexOf(i),1)}
+  p.forEach((q,i)=>{const b=out.includes(i);q.c=(q.c||0)+ +b;q.last=b});return out;
+}
+function newRound(){
+  let pool=cats.filter(c=>S.cats.includes(c)).flatMap(c=>W[c].split("|").map(x=>x.split(":"))).concat(mine());
+  if(!pool.length){S.cats=[...cats];return newRound()}
+  let fresh=pool.filter(w=>!S.used.includes(w[0]));
+  if(!fresh.length){const all=pool.map(w=>w[0]);S.used=S.used.filter(u=>!all.includes(u));fresh=pool}
+  const w=fresh[rnd(fresh.length)];S.used.push(w[0]);S.word=w;
+  S.who=pickImp(S.p,S.imp);
+  /* quem começa: o impostor tem a mesma chance de qualquer um, em toda rodada, sem depender das anteriores */
+  const n=S.p.length,k=S.who.length;S.first=rnd(n)<k?S.who[rnd(k)]:draw(S.p.map((_,i)=>i).filter(i=>!S.who.includes(i)),i=>i===S.first?.1:1);
+  S.turn=0;S.sel=[];S.res=null;S.miss=0;S.clear=[];S.shown=false;S.round++;S.left=S.t*60000;S.endAt=0;
+  peek=-1;show("deal");
+}
+$("start").onclick=()=>{try{audio??=new(window.AudioContext||webkitAudioContext)()}catch{}newRound()};
+$("again").onclick=()=>{if(S.res!=="erro")return newRound();
+  S.res=null;S.shown=false;S.sel=[];S.left=S.t*60000;S.endAt=S.t?Date.now()+S.left:0;show("talk")};
+
+/* carta secreta: a do impostor e a dos outros têm o mesmo desenho */
+function deal(){
+  const i=peek<0?S.turn:peek,bad=S.who.includes(i);seen=false;lift(0);
+  $("dots").innerHTML=peek<0?S.p.map((_,k)=>`<i class="${k<=S.turn?"on":""}"></i>`).join(""):"";
+  $("card").style.setProperty("--w",C[i%C.length]);$("who").textContent=name(i);$("em").textContent=S.p[i].e;
+  $("sTop").textContent=bad?"🤫 Você é o impostor":"🤫 A palavra secreta é";
+  $("sMain").textContent=bad?(S.hint?"Dica: "+S.word[1]:"Sem dica"):S.word[0];
+  $("sSub").textContent=bad?"Finja que sabe a palavra e descubra qual é.":"Não entregue fácil. Alguém aqui não sabe.";
+  $("next").disabled=true;$("next").textContent=peek>=0?"Voltar à conversa":S.turn===S.p.length-1?"Começar a conversa":"Próximo";
+  const c=$("card");c.classList.remove("in");void c.offsetWidth;c.classList.add("in");
+}
+let y0=null;
+function lift(d){const h=$("card").clientHeight||1,m=h*.64;d=Math.max(0,Math.min(m,d));
+  $("cover").style.transform=`translateY(${-d}px)`;$("card").classList.toggle("open",d>6);
+  if(d>m*.8&&!seen){seen=true;$("next").disabled=false;buzz(12)}}
+const drop=()=>{y0=null;$("cover").classList.remove("drag");$("cover").style.transform="";setTimeout(()=>{if(y0===null&&!$("cover").style.transform)$("card").classList.remove("open")},280)};
+const cv=$("cover");
+cv.addEventListener("pointerdown",e=>{if(e.button)return;y0=e.clientY;cv.classList.add("drag");try{cv.setPointerCapture(e.pointerId)}catch{}});
+cv.addEventListener("pointermove",e=>{if(y0!==null)lift((y0-e.clientY)*1.25)});
+for(const t of["pointerup","pointercancel","lostpointercapture"])cv.addEventListener(t,drop);
+cv.addEventListener("touchmove",e=>e.preventDefault(),{passive:false});
+cv.addEventListener("contextmenu",e=>e.preventDefault());
+cv.addEventListener("keydown",e=>{if(["ArrowUp"," ","Enter"].includes(e.key)){e.preventDefault();y0=0;lift(1e4)}});
+cv.addEventListener("keyup",drop);cv.addEventListener("blur",drop);
+document.addEventListener("visibilitychange",()=>document.hidden&&drop());
+$("next").onclick=()=>{if(!seen)return;drop();$("card").classList.remove("open");
+  if(peek>=0){peek=-1;show("talk")}
+  else if(++S.turn>=S.p.length){S.turn=S.p.length-1;if(S.t)S.endAt=Date.now()+S.left;show("talk")}
+  else{deal();save()}};
+
+/* conversa */
+function talk(){
+  $("roundN").textContent="Rodada "+S.round+(S.miss?", última chance":"");$("fEm").textContent=S.p[S.first].e;$("first").textContent=name(S.first)+" começa";
+  $("clockBox").hidden=!S.t;tick();
+}
+function tick(){
+  if(S.phase!=="talk"||!S.t)return;
+  const ms=S.endAt?Math.max(0,S.endAt-Date.now()):S.left,s=Math.ceil(ms/1000);
+  $("clock").textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");$("clock").classList.toggle("end",!s);
+  $("tog").textContent=S.endAt?"⏸️ Pausar":"▶️ Continuar";$("tog").hidden=!s;
+  if(S.endAt&&!ms){S.endAt=0;S.left=0;save();buzz([200,100,200,100,400]);beep();tick()}
+}
+function beep(){try{audio?.resume();[0,.25,.5].forEach((t,i)=>{const o=audio.createOscillator(),g=audio.createGain(),a=audio.currentTime+t;o.type="triangle";o.frequency.value=[660,660,880][i];g.gain.setValueAtTime(.3,a);g.gain.exponentialRampToValueAtTime(.001,a+.22);o.connect(g).connect(audio.destination);o.start(a);o.stop(a+.24)})}catch{}}
+const pause=()=>{if(S.endAt){S.left=Math.max(0,S.endAt-Date.now());S.endAt=0}};
+$("tog").onclick=()=>{S.endAt?pause():S.endAt=Date.now()+S.left;tick();save()};
+$("plus").onclick=()=>{if(S.endAt)S.endAt+=60000;else{const z=!S.left;S.left+=60000;if(z)S.endAt=Date.now()+S.left}tick();save()};
+$("toVote").onclick=()=>{pause();S.sel=[];show("vote")};
+$("forgot").onclick=()=>{$("fList").innerHTML=S.p.map((p,i)=>`<button data-i="${i}">${p.e} ${esc(name(i))}</button>`).join("");$("who2").showModal()};
+$("fList").onclick=e=>{const b=e.target.closest("button");if(b){peek=+b.dataset.i;$("who2").close();$("talk").hidden=true;$("deal").hidden=false;scrollTo(0,0);deal()}};
+
+/* votação */
+function vote(){
+  const k=S.who.length;$("voteT").textContent=k>1?`Quem são os ${k} impostores?`:"Quem é o impostor?";
+  $("voteP").textContent=`Contem e apontem todos juntos. Depois toquem em ${k>1?`${k} suspeitos, os mais votados`:"quem recebeu mais votos"}. Empatou? Votem de novo. ${S.miss?"Esta é a última chance: se errarem, o impostor vence.":"Com 2 votações erradas, o impostor vence."}`;
+  $("count").textContent="👉 Contar 3, 2, 1";
+  $("sus").innerHTML=S.p.map((p,i)=>`<button data-i="${i}" aria-pressed="${S.sel.includes(i)}"${S.clear.includes(i)?" disabled":""}><span>${p.e}</span>${esc(name(i))}${S.clear.includes(i)?"<small>Inocente</small>":""}</button>`).join("");
+  $("reveal").disabled=S.sel.length!==k;
+}
+$("sus").onclick=e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i,k=S.who.length;
+  if(S.sel.includes(i))S.sel=S.sel.filter(x=>x!==i);else{if(S.sel.length>=k)S.sel.shift();S.sel.push(i)}
+  for(const q of $("sus").children)q.setAttribute("aria-pressed",S.sel.includes(+q.dataset.i));$("reveal").disabled=S.sel.length!==k;save()};
+let cT;$("count").onclick=()=>{clearInterval(cT);let n=3;const f=()=>{$("count").textContent=n?n:"👉 Apontem!";buzz(n?40:200);if(!n--)clearInterval(cT)};f();cT=setInterval(f,900)};
+$("back").onclick=()=>{clearInterval(cT);show("talk")};
+$("reveal").onclick=()=>{clearInterval(cT);S.shown=false;show("end")};
+
+/* revelação */
+const pic=(bad,pop)=>`<svg class="${pop?"pop":""}" viewBox="0 0 200 180" role="img" aria-label="${bad?"Lobo disfarçado":"Ovelha"}"><use href="#${bad?"lobo":"ovelha"}"/></svg>`;
+function end(){
+  clearTimeout(revealT);$("roundE").textContent="Rodada "+S.round;
+  const who=list(S.sel.map(name)),many=S.sel.length>1;$("pics").classList.toggle("two",many);
+  for(const i of["last","word","board","again","quitE"])$(i).hidden=true;
+  if(!S.shown){
+    $("end").classList.add("wait");$("pics").innerHTML=S.sel.map(()=>pic(0)).join("");$("endT").textContent=who+"…";$("endP").textContent=many?"Eram os impostores?":"Era o impostor?";
+    revealT=setTimeout(()=>{S.shown=true;if(S.sel.every(i=>S.who.includes(i))){end();save()}else if(++S.miss>1)finish("fugiu");else{S.res="erro";if(!many)S.clear.push(S.sel[0]);end();save()}buzz(80)},calm?900:2000);return}
+  $("end").classList.remove("wait");$("pics").innerHTML=S.sel.map(i=>pic(S.who.includes(i),1)).join("");
+  if(!S.res){$("endT").textContent=many?"Pegaram os impostores!":"Pegaram o impostor!";$("endP").textContent=`Última chance: ${who} ${many?"dizem":"diz"} em voz alta qual é a palavra.`;$("last").hidden=false;return}
+  /* primeiro erro: nada de impostor, dica ou palavra na tela */
+  if(S.res==="erro"){$("pics").classList.remove("two");$("pics").innerHTML=pic(0,1);$("endT").textContent=many?"Não acertaram!":"Era inocente!";
+    $("endP").textContent=`${many?`Pelo menos um entre ${who} é inocente. Os impostores continuam escondidos.`:`${who} não é o impostor. Ele continua entre vocês.`} Vocês têm mais uma votação.`;
+    $("again").textContent="Voltar à conversa";$("again").hidden=false;return}
+  $("again").textContent="Próxima rodada";
+  const imp=list(S.who.map(name)),m=S.who.length>1;
+  if(S.res==="fugiu"){$("pics").classList.toggle("two",m);$("pics").innerHTML=S.who.map(()=>pic(1,1)).join("")}
+  $("endT").textContent=S.res==="grupo"?"O grupo venceu! 🎉":m?"Os impostores venceram! 🐺":"O impostor venceu! 🐺";
+  $("endP").textContent=S.res==="fugiu"?`Vocês erraram 2 votações. ${m?"Os impostores eram":"O impostor era"} ${imp}.`:S.res==="roubo"?`${imp} ${m?"adivinharam":"adivinhou"} a palavra.`:`${imp} não ${m?"adivinharam":"adivinhou"} a palavra.`;
+  $("wW").textContent=S.word[0];$("wH").textContent=S.hint?"Dica do impostor: "+S.word[1]:"";
+  const top=Math.max(1,...S.p.map(p=>p.s));
+  $("board").innerHTML=S.p.map((p,i)=>({...p,n:name(i)})).sort((a,b)=>b.s-a.s).map(p=>`<li><span>${p.e}</span><span>${esc(p.n)}</span><span>${p.s}</span><i style="--p:${p.s/top*100}%"></i></li>`).join("");
+  for(const i of["word","board","again","quitE"])$(i).hidden=false;
+}
+function finish(r){if(S.res)return;S.res=r;S.p.forEach((p,i)=>{const b=S.who.includes(i);p.s+=r==="grupo"?+!b:b?(r==="fugiu"?2:1):0});end();save()}
+$("hit").onclick=()=>finish("roubo");$("miss").onclick=()=>finish("grupo");
+
+for(const b of document.querySelectorAll(".quit"))b.onclick=()=>b.id==="quitE"?show("setup"):$("leave").showModal();
+$("leaveY").onclick=()=>{$("leave").close();clearInterval(cT);S.who.forEach(i=>S.p[i].c--);peek=-1;S.round=Math.max(0,S.round-1);show("setup")};
+for(const b of document.querySelectorAll("[data-close]"))b.onclick=()=>b.closest("dialog").close();
+
+function boot(d){
+  let s=d?.p?d:null;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch{}
+  if(s?.p?.length>2)S={...S,...s};S.cats=S.cats.filter(c=>W[c]);
+  if(S.who&&S.p.every(p=>p.c==null))S.p.forEach((p,i)=>{p.c=+S.who.includes(i);p.last=!!p.c});
+  try{show(S.phase)}catch{show("setup")}
+  setInterval(tick,250);
+}
+boot();
+}
+</script>
+<!--app--><script>
+{
+  if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+  const b=document.getElementById("instalar");let ev;
+  if(matchMedia("(display-mode:standalone)").matches||navigator.standalone)document.getElementById("baixar").hidden=true;
+  addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;b.hidden=false});
+  b.onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;b.hidden=true};
+  addEventListener("appinstalled",()=>{document.getElementById("baixar").hidden=true});
+}
+</script><!--/app-->
+</body>
+</html>
