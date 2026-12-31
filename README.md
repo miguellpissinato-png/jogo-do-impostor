@@ -27,6 +27,7 @@ Grátis, sem cadastro e, depois de instalado, funciona sem internet.
 ## ✨ O que tem
 
 - 10 temas e cerca de 250 palavras com dica, além das palavras da sua turma
+- Votação com a turma de ovelhas em volta de uma mesa redonda
 - Um ou mais impostores, dica opcional e cronômetro
 - Sorteio equilibrado e placar entre as rodadas
 - Nomes e placar ficam salvos só no seu aparelho
